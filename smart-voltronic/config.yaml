@@ -1,5 +1,5 @@
 name: "Smart Voltronic Node-RED"
-version: "2.3.21"
+version: "2.3.22"
 slug: smart_voltronic
 description: "Node-RED Voltronic: Serial, Gateway ou ESP32-S3 par onduleur (3 max)"
 
@@ -79,6 +79,8 @@ options:
 
   dashboard_section: "────────── DASHBOARD ──────────"
   dashboard_output: "lovelace"
+  dashboard_html_flow: true
+  dashboard_html_house: true
   dashboard_custom_cards_installed: false
   dashboard_diag_communication: false
   dashboard_language: "en"
@@ -144,6 +146,8 @@ schema:
 
   dashboard_section: str?
   dashboard_output: list(lovelace|html|both|disabled)
+  dashboard_html_flow: bool
+  dashboard_html_house: bool
   dashboard_custom_cards_installed: bool
   dashboard_diag_communication: bool
   dashboard_language: list(en|fr)

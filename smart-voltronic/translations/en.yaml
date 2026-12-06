@@ -205,20 +205,40 @@ configuration:
 
       This option is not required when using HTML dashboards.
 
-  premium_dashboard_output:
+  dashboard_output:
     name: Dashboard generation mode
     description: >
-      Select which dashboard type should be generated automatically.
+      Lovelace: Home Assistant dashboard only.
+      HTML: selected HTML dashboards below.
+      Both: Lovelace and selected HTML dashboards.
+      Disabled: no Lovelace or HTML generation.
+      Voltronic Doctor is controlled separately.
+      Disabling generation does not remove existing dashboards.
 
-      • Lovelace : standard Home Assistant dashboard.
+  dashboard_html_flow:
+    name: Generate HTML Global Flow dashboard
+    description: >
+      Generates Smart Energy Premium (energy flows and associated modules)
+      only in HTML or Both mode with an active Premium license.
+      Turn off to stop generating and updating this dashboard.
 
-      • HTML : modern standalone Smart Energy Premium dashboard.
+  dashboard_html_house:
+    name: Generate HTML House dashboard
+    description: >
+      Generates Smart Energy Premium House independently of Global Flow,
+      only in HTML or Both mode with an active Premium license.
+      Turn off to stop generating and updating this dashboard.
 
-      • Both : generate Lovelace and HTML dashboards.
+  dashboard_diag_communication:
+    name: Generate Voltronic Doctor
+    description: >
+      Premium communication diagnostics dashboard, independent of
+      the Lovelace or HTML mode.
 
-      • Disabled : disable automatic dashboard generation.
-
-      HTML mode requires an active Premium license.
+  dashboard_language:
+    name: Dashboard language
+    description: >
+      English (en) or French (fr).
 
   send_bip:
     name: Enable inverter buzzer

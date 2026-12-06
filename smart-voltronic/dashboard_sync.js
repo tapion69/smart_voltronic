@@ -50,6 +50,13 @@ if (fs.existsSync(filePath)) {
   process.exit(1);
 }
 
+// Never infer a deletion target from a missing or incomplete descriptor.
+// In particular, a disabled/uncreated HTML dashboard must not delete Lovelace.
+if (action === "delete" && (!input || typeof input.dashboard_meta?.url_path !== "string" || !input.dashboard_meta.url_path.trim())) {
+  console.log(JSON.stringify({ ok: true, action, skipped: true, reason: "No explicit generated dashboard descriptor", file: filePath }));
+  process.exit(0);
+}
+
 const dashboardMeta = input?.dashboard_meta || {};
 const dashboardConfig = input?.config || input || {};
 

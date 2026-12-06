@@ -206,20 +206,40 @@ configuration:
 
       Cette option n'est pas nécessaire pour les dashboards HTML.
 
-  premium_dashboard_output:
+  dashboard_output:
     name: Type de dashboard à générer
     description: >
-      Choisissez le type de dashboard à générer automatiquement.
+      Lovelace : dashboard Home Assistant uniquement.
+      HTML : dashboards HTML sélectionnés ci-dessous.
+      Both : Lovelace et les dashboards HTML sélectionnés.
+      Disabled : aucune génération Lovelace ou HTML.
+      Voltronic Doctor est piloté séparément.
+      Désactiver la génération ne supprime pas les dashboards déjà créés.
 
-      • Lovelace : dashboard Home Assistant classique.
+  dashboard_html_flow:
+    name: Générer le dashboard HTML Global Flow
+    description: >
+      Génère Smart Energy Premium (flux énergétiques et modules associés)
+      uniquement si le mode HTML ou Both est sélectionné et Premium actif.
+      Désactiver cette option arrête la génération et les mises à jour.
 
-      • HTML : dashboard Smart Energy Premium moderne et autonome.
+  dashboard_html_house:
+    name: Générer le dashboard HTML House
+    description: >
+      Génère Smart Energy Premium House indépendamment de Global Flow,
+      uniquement si le mode HTML ou Both est sélectionné et Premium actif.
+      Désactiver cette option arrête la génération et les mises à jour.
 
-      • Les deux : génère simultanément les dashboards Lovelace et HTML.
+  dashboard_diag_communication:
+    name: Générer Voltronic Doctor
+    description: >
+      Dashboard Premium de diagnostic des communications, indépendant
+      du mode Lovelace ou HTML.
 
-      • Désactivé : désactive toute génération automatique.
-
-      Le mode HTML nécessite une licence Premium active.
+  dashboard_language:
+    name: Langue des dashboards
+    description: >
+      Français (fr) ou anglais (en).
 
   send_bip:
     name: Activer le bip onduleur
