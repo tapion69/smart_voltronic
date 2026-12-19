@@ -1,5 +1,14 @@
 # Changelog – Smart Voltronic Add-on
 
+## 2.3.25 — Correctif ciblé / validation terrain
+
+- Retour au flow 2.3.22 comme base. Polling, parsers, transport TCP/serial/ESP32, normalisation, apprentissage automatique et calculs d'origine conservés.
+- Fixe l'identité des trois Queue Pump et Queue Enqueue; élimine seulement les entrées étrangères, sans bloquer toute la file.
+- Reset par onduleur et numéro de série dans le stockage d'origine. Refus si série inconnue/partagée, transaction ou commandes en attente, ou commande MQTT retenue. Aucun SET physique. Efface aussi les clés propres à l'onduleur créées en 2.3.23/24.
+- Choix dashboard conservés. Retour au run.sh d'origine; les avertissements de ports série en Gateway peuvent subsister et ne prouvent pas une panne TCP.
+- Tests simulés ciblés, pas de validation sur matériel; conserver une sauvegarde et contrôler les valeurs avant de réactiver les automatismes critiques. Les limites de détection des profils de l'ancien apprentissage restent inchangées.
+
+
 ## 2.3.24 — Apprentissage automatique
 
 - Suppression des six réglages de profils POP et PCP. Les options de tableaux de bord et les boutons de réinitialisation sont conservés.
