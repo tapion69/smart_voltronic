@@ -1,5 +1,15 @@
 # Changelog – Smart Voltronic Add-on
 
+## 2.3.23 — Test sur tapion69
+
+- Files et routage des trois onduleurs isolés. Refus au démarrage si deux destinations réseau actives sont identiques (hôte et port). Pause de 3 secondes après une transaction terminée.
+- Bouton MQTT par onduleur, sans Premium. La réinitialisation ne transmet aucune écriture physique. Si la file est occupée, réessayer après vidage. Contrôle dans voltronic/N/transactions/status (learning_reset ou reset_busy). Les choix manuels de configuration restent en place.
+- Restauration par numéro de série exact. Les anciennes commandes partagées ne sont plus consultées. Les commandes connues restent soumises à vérification. Pas de sondage des priorités par écritures successives.
+- POP (sortie) et PCP (charge) indépendants. Auto exploite les bornes 0 ou 3 et les profils confirmés des deux tables prises en charge. Si le code est 1 ou 2 sans profil confirmé, la commande est refusée (ambiguous_profile_configure_pop_or_pcp). Sélectionner 00_02 ou 01_03 uniquement si la table a été vérifiée sur l'appareil. Le mode de sortie forcé à deux choix est prioritaire.
+- Choix existants conservés dans Dashboard : lovelace, html, both, disabled. Sélection indépendante de Global Flow et House en html/both. Doctor séparé. Conditions Premium inchangées.
+- Avant test : sauvegarder la configuration et les données de l’add-on. Suspendre les automatismes critiques, contrôler les numéros de série et les priorités sur les écrans physiques puis vérifier les retours MQTT. La mise à jour remplace le flow local. Validation matérielle nécessaire.
+- Tests locaux : node tests/test_isolation.cjs et node tests/test_dashboard_selection.cjs.
+
 ## 2.3.20 — flow canonique / validation terrain
 
 - Logique ESP32 et FIFO intégrée directement dans flows.json ; routage Learning dynamique. Le démarrage ne réécrit plus les fonctions ni les connexions. Configuration physique et MQTT toujours injectée.

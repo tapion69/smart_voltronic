@@ -35,6 +35,14 @@ configuration:
       "modern" is recommended for most recent models.
       "legacy" is intended for older compatible models.
 
+  inv1_pop_profile:
+    name: Profile POP INV1
+    description: Auto blocks ambiguous writes. Choose the verified range for this unit.
+
+  inv1_pcp_profile:
+    name: Profile PCP INV1
+    description: Auto blocks ambiguous writes. Choose the verified range for this unit.
+
   inv1_output_priority_2choices:
     name: Simplified output priority mode
     description: >
@@ -66,6 +74,14 @@ configuration:
     description: >
       Select the operating mode that matches your inverter model.
 
+  inv2_pop_profile:
+    name: Profile POP INV2
+    description: Auto blocks ambiguous writes. Choose the verified range for this unit.
+
+  inv2_pcp_profile:
+    name: Profile PCP INV2
+    description: Auto blocks ambiguous writes. Choose the verified range for this unit.
+
   inv2_output_priority_2choices:
     name: Simplified output priority mode
     description: >
@@ -96,6 +112,14 @@ configuration:
     name: Inverter 3 display mode
     description: >
       Select the operating mode that matches your inverter model.
+
+  inv3_pop_profile:
+    name: Profile POP INV3
+    description: Auto blocks ambiguous writes. Choose the verified range for this unit.
+
+  inv3_pcp_profile:
+    name: Profile PCP INV3
+    description: Auto blocks ambiguous writes. Choose the verified range for this unit.
 
   inv3_output_priority_2choices:
     name: Simplified output priority mode

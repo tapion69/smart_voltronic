@@ -513,6 +513,24 @@ for n in 1 2 3; do
 done
 
 # ============================================================
+# Refuse duplicate active endpoints before starting Node-RED.
+declare -A used_endpoints=()
+for n in 1 2 3; do
+  transport_var="INV${n}_TRANSPORT"
+  case "${!transport_var}" in
+    tcp) h="INV${n}_HOST"; p="INV${n}_PORT" ;;
+    esp32) h="INV${n}_ESP_HOST"; p="INV${n}_ESP_PORT" ;;
+    *) continue ;;
+  esac
+  host="${!h}"
+  endpoint="${host,,}:${!p}"
+  if [[ -n "${used_endpoints[$endpoint]:-}" ]]; then
+    loge "Duplicate endpoint INV${used_endpoints[$endpoint]} / INV${n}"
+    exit 1
+  fi
+  used_endpoints[$endpoint]="$n"
+done
+
 # NODE-RED MODULES INSTALL
 # ============================================================
 install_node_red_nodes
