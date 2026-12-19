@@ -1,5 +1,5 @@
 name: "Smart Voltronic Node-RED"
-version: "2.3.23"
+version: "2.3.24"
 slug: smart_voltronic
 description: "Node-RED Voltronic: Serial, Gateway ou ESP32-S3 par onduleur (3 max)"
 
@@ -35,8 +35,6 @@ options:
   inv1_esp_write_enabled: false
   inv1_display_mode: "modern"
   inv1_output_priority_2choices: false
-  inv1_pcp_profile: "auto"
-  inv1_pop_profile: "auto"
 
   inv2_link: "serial"
   inv2_serial_port: "/dev/serial/by-id/CHANGE-ME-2"
@@ -48,8 +46,6 @@ options:
   inv2_esp_write_enabled: false
   inv2_display_mode: "modern"
   inv2_output_priority_2choices: false
-  inv2_pcp_profile: "auto"
-  inv2_pop_profile: "auto"
 
   inv3_link: "serial"
   inv3_serial_port: "/dev/serial/by-id/CHANGE-ME-3"
@@ -61,8 +57,6 @@ options:
   inv3_esp_write_enabled: false
   inv3_display_mode: "modern"
   inv3_output_priority_2choices: false
-  inv3_pcp_profile: "auto"
-  inv3_pop_profile: "auto"
 
   battery_section: "────────── BATTERY ──────────"
   battery_system_voltage: "48V"
@@ -108,8 +102,6 @@ schema:
   inv1_esp_write_enabled: bool
   inv1_display_mode: list(modern|legacy_usb_sub_sbu)
   inv1_output_priority_2choices: bool
-  inv1_pcp_profile: list(auto|00_02|01_03)
-  inv1_pop_profile: list(auto|00_02|01_03)
 
   inv2_link: list(serial|gateway|esp32|disabled)
   inv2_serial_port: str?
@@ -121,8 +113,6 @@ schema:
   inv2_esp_write_enabled: bool
   inv2_display_mode: list(modern|legacy_usb_sub_sbu)
   inv2_output_priority_2choices: bool
-  inv2_pcp_profile: list(auto|00_02|01_03)
-  inv2_pop_profile: list(auto|00_02|01_03)
 
   inv3_link: list(serial|gateway|esp32|disabled)
   inv3_serial_port: str?
@@ -134,8 +124,6 @@ schema:
   inv3_esp_write_enabled: bool
   inv3_display_mode: list(modern|legacy_usb_sub_sbu)
   inv3_output_priority_2choices: bool
-  inv3_pcp_profile: list(auto|00_02|01_03)
-  inv3_pop_profile: list(auto|00_02|01_03)
 
   battery_section: str?
   battery_system_voltage: list(24V|48V)

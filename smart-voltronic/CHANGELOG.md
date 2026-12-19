@@ -1,5 +1,12 @@
 # Changelog – Smart Voltronic Add-on
 
+## 2.3.24 — Apprentissage automatique
+
+- Suppression des six réglages de profils POP et PCP. Les options de tableaux de bord et les boutons de réinitialisation sont conservés.
+- Détection séparée par onduleur et famille à partir des lectures QPIRI. Mémorisation par numéro de série. Les valeurs 0 et 3 distinguent les deux plages prises en charge. La réinitialisation efface aussi ces observations.
+- Sans profil confirmé, les codes 1 et 2 seuls restent ambigus. Une demande de mode intermédiaire est refusée (awaiting_unambiguous_priority). Pour une demande de mode extrême, seul le code extrême correspondant est essayé. Aucun autre mode n’est commandé pour tester. Vérifier la priorité sur l’appareil avant reprise des automatismes.
+- Validation par simulation uniquement.
+
 ## 2.3.23 — Test sur tapion69
 
 - Files et routage des trois onduleurs isolés. Refus au démarrage si deux destinations réseau actives sont identiques (hôte et port). Pause de 3 secondes après une transaction terminée.

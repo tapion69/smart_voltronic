@@ -35,14 +35,6 @@ configuration:
       Le mode "modern" convient à la majorité des modèles récents.
       Le mode "legacy" est destiné à certains anciens modèles compatibles.
 
-  inv1_pop_profile:
-    name: Profil POP INV1
-    description: Auto refuse une écriture ambiguë. Choisir la plage confirmée pour cet appareil.
-
-  inv1_pcp_profile:
-    name: Profil PCP INV1
-    description: Auto refuse une écriture ambiguë. Choisir la plage confirmée pour cet appareil.
-
   inv1_output_priority_2choices:
     name: Priorité de sortie simplifiée
     description: >
@@ -74,14 +66,6 @@ configuration:
     description: >
       Sélectionnez le mode correspondant à votre modèle d'onduleur.
 
-  inv2_pop_profile:
-    name: Profil POP INV2
-    description: Auto refuse une écriture ambiguë. Choisir la plage confirmée pour cet appareil.
-
-  inv2_pcp_profile:
-    name: Profil PCP INV2
-    description: Auto refuse une écriture ambiguë. Choisir la plage confirmée pour cet appareil.
-
   inv2_output_priority_2choices:
     name: Priorité de sortie simplifiée
     description: >
@@ -112,14 +96,6 @@ configuration:
     name: Mode d'affichage onduleur 3
     description: >
       Sélectionnez le mode correspondant à votre modèle d'onduleur.
-
-  inv3_pop_profile:
-    name: Profil POP INV3
-    description: Auto refuse une écriture ambiguë. Choisir la plage confirmée pour cet appareil.
-
-  inv3_pcp_profile:
-    name: Profil PCP INV3
-    description: Auto refuse une écriture ambiguë. Choisir la plage confirmée pour cet appareil.
 
   inv3_output_priority_2choices:
     name: Priorité de sortie simplifiée

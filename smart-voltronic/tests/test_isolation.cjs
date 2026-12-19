@@ -69,19 +69,38 @@ assert.equal(done.payload.profile_key,'pop_00_02')
 assert.equal(done._learn_success,true)
 assert(!q(done));assert(g.get(key).holdUntil>Date.now())
 g.get(key).holdUntil=0;assert.equal(q({}).payload,1)
+const normalize=(out,charge)=>{
+ const fields=Array(25).fill('0');fields[16]=out;fields[17]=charge
+ return run([42,52,69][j],{payload:{command:'QPIRI',fields}}).payload.params.qpiri
+}
+normalize('','')
+assert(!g.get(K+'_range_pop','persistent'))
+normalize('00','03')
+assert.equal(g.get(K+'_range_pop','persistent').profile,'pop_00_02')
+assert.equal(g.get(K+'_range_pcp','persistent').profile,'pcp_01_03')
+const result=normalize('01','02')
+assert.equal(result.output_source_priority,'SolarUtilityBat')
+assert.equal(result.charger_source_priority,'Solar + Utility')
 for(const param of ['output_source_priority','charger_source_priority']){
  const family=param.startsWith('output')?'pop':'pcp'
- for(const range of ['auto','00_02','01_03']){
-  g.set(K+'_'+family+'_profile',range)
-  g.set(mem,{})
+ function decide(slot,base,identity=serial){
   flow.set('learn_session_inv'+i,null)
-  const d=run([99,117,135][j],{_tx_id:'new',_learn:{sessionId:'test',param,kind:'enum_profile',requestedSlot:1,baselineValue:1,fingerprint:'SERIAL:'+serial}})
-  const c=run([101,119,137][j],d)
-  if(range==='auto'){assert.equal(c[1].payload.reason,'ambiguous_profile_configure_pop_or_pcp');assert(!c[0]&&!c[2])}
-  else assert.equal(c[esp?2:0].command,family.toUpperCase()+(range==='00_02'?'01':'02'))
+  const d=run([99,117,135][j],{_tx_id:'new',_learn:{sessionId:'test',param,kind:'enum_profile',requestedSlot:slot,baselineValue:base,fingerprint:'SERIAL:'+identity}})
+  return run([101,119,137][j],d)
+ }
+ g.set(mem,{})
+ assert.equal(decide(1,1)[esp?2:0].command,family.toUpperCase()+(family==='pop'?'01':'02'))
+ assert.equal(decide(1,1,'NEW')[1].payload.reason,'awaiting_unambiguous_priority')
+ g.set(K+'_range_'+family,null,'persistent')
+ assert.equal(decide(1,1)[1].payload.reason,'awaiting_unambiguous_priority')
+ assert.equal(decide(0,1)[esp?2:0].command,family.toUpperCase()+'00')
+ assert.equal(decide(2,1)[esp?2:0].command,family.toUpperCase()+'03')
+ for(const slot of [0,1,2])for(const offset of [0,1]){
+  const profileKey=family+(offset?'_01_03':'_00_02')
+  g.set(mem,{['SERIAL:'+serial]:{[param]:{mode:'profile',confidence:'confirmed',profileKey}}})
+  assert.equal(decide(slot,2)[esp?2:0].command,family.toUpperCase()+'0'+(slot+offset))
  }
 }
-// Additional interface checks
 if(esp){
  g.set('inverter_'+i+'.output_priority_2choices',true)
  for(const [label,expected] of [['SolarUtilityBat','POP00'],['SolarBatUtility','POP01']]){
