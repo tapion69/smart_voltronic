@@ -1,7 +1,7 @@
-name: "Smart Voltronic Node-RED"
-version: "2.3.26"
+name: "Voltronic - Axpert rs232 wired management"
+version: "2.1.1"
 slug: smart_voltronic
-description: "Node-RED Voltronic: Serial, Gateway ou ESP32-S3 par onduleur (3 max)"
+description: "Management via RS232 TCP/IP Gateway"
 
 arch:
   - aarch64
@@ -21,6 +21,8 @@ map:
 
 ports:
   1892/tcp: 1892
+
+watchdog: "tcp://[HOST]:[PORT:1892]"
 
 panel_icon: mdi:solar-power
 

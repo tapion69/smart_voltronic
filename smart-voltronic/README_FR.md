@@ -1,501 +1,175 @@
 # 🔋 Smart Voltronic – Add-on Home Assistant
 
-Contrôlez et surveillez vos **onduleurs Voltronic / Axpert** directement depuis Home Assistant grâce à un système avancé d’apprentissage des commandes, des modes de compatibilité configurables et des fonctionnalités Premium optionnelles.
+Surveillez et contrôlez vos **onduleurs Voltronic / Axpert** directement depuis Home Assistant : découverte MQTT automatique, apprentissage des commandes, trois modes de connexion et dashboards Premium optionnels.
 
-➡️ Documentation anglaise :  
-https://github.com/jean-luc1203/voltronic-rs232-addon/blob/main/smart-voltronic/README.md
+🇬🇧 [English documentation](../README.md)
 
-## ☕ Supporter le développement
+## ☕ Soutenir le développement
 
-Smart Voltronic est un projet open-source développé sur le temps libre.
+Smart Voltronic est un projet open source développé sur le temps libre.
 
-Si ce projet vous est utile vous pouvez soutenir le développement et débloquer les fonctionnalités Premium :
+Si vous le trouvez utile, vous pouvez soutenir son développement et débloquer les fonctionnalités Premium :
 
 <a href="https://ko-fi.com/tapion69">
-<img src="https://raw.githubusercontent.com/tapion69/smart-voltronic/main/smart-voltronic/docs/images/kofi-button.png" width="300">
+  <img src="docs/images/kofi-button.png" width="300" alt="Soutenir Smart Voltronic sur Ko-fi">
 </a>
 
 ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Addon-blue)
-![Voltronic](https://img.shields.io/badge/Onduleur-Voltronic-compatible-orange)
-![MQTT](https://img.shields.io/badge/MQTT-Auto%20Discovery-green)
+![Voltronic](https://img.shields.io/badge/Onduleur-Voltronic-orange)
+![MQTT](https://img.shields.io/badge/MQTT-D%C3%A9couverte%20automatique-green)
+![ESP32](https://img.shields.io/badge/ESP32--S3-Wi--Fi-0078D4)
 ![Premium](https://img.shields.io/badge/Premium-Disponible-gold)
 
----
+## 💬 Communauté et assistance
 
-# 🚀 Nouveautés
+Rejoignez la communauté **Simply Home Energy** pour obtenir de l'aide, partager votre installation, proposer des améliorations et suivre les nouveautés : [Discord](https://discord.gg/nwVmvxYJa5).
 
-## ⭐ Fonctionnalités Premium
-
-Smart Voltronic Premium débloque des capteurs avancés et des valeurs calculées lorsque certaines données ne sont pas fournies par l’onduleur.
-
-L’add-on reste totalement fonctionnel sans Premium.
-
-Le Premium permet :
-
-* Calcul des énergies PV mensuelles et annuelles si l’onduleur ne les fournit pas
-* Calcul des énergies Load mensuelles et annuelles si l’onduleur ne les fournit pas
-* Calcul des énergies batterie mensuelles et annuelles
-* Indicateur santé batterie
-* Indicateur santé onduleur
-* Répartition journalière solaire / batterie / réseau
-* Dashboard Premium avancé
+Pour signaler un bug ou un problème de compatibilité : [GitHub Issues](https://github.com/jean-luc1203/voltronic-rs232-addon/issues).
 
 ---
 
-# 🔑 Comment activer le Premium
+## 🚀 Nouveautés
 
-Le Premium est lié à votre **Install ID Home Assistant**.
+- **Connexion ESP32-S3 en Wi-Fi**, en complément des modes Serial et Gateway TCP/IP.
+- Jusqu'à trois onduleurs configurables indépendamment, avec possibilité de désactiver les emplacements inutilisés.
+- Traitement prioritaire et ordonné des changements de paramètres, avec vérification par relecture lorsque celle-ci est prise en charge.
+- Amélioration du diagnostic de communication et gestion des commandes ESP32 différées.
+- Dashboards HTML Premium adaptés aux différentes tailles d'écran et Voltronic Doctor.
 
-## Étape 1 — Trouver votre Install ID
+> [!IMPORTANT]
+> Le mode ESP32 et le firmware Voltronic 0.3.10 sont en phase de validation sur le terrain. Le flasher Windows est disponible en bêta. Vérifiez l'état réel de l'onduleur après chaque modification, notamment avant d'utiliser des automatismes critiques.
 
-Aller dans :
+## 🔌 Choisissez votre mode de connexion
 
-**Paramètres → Appareils et services → MQTT**
+| Matériel | Connexion | Tutoriels d'installation |
+| --- | --- | --- |
+| <img src="docs/images/usb-rs232-adapter.png" width="135" alt="Adaptateur USB RS232"> | **Serial — USB / RS232**<br>Connexion directe à Home Assistant, idéale lorsque l'onduleur est à proximité. | [🇫🇷 Français](docs/tutorials/INSTALLATION_SERIAL_FR.md) · [🇬🇧 English](docs/tutorials/INSTALLATION_SERIAL_EN.md) |
+| <img src="docs/images/gateway.jpg" width="135" alt="Passerelle réseau RS232"> | **Gateway — TCP/IP**<br>Connexion via une passerelle réseau RS232 (Elfin, USR…). | [🇫🇷 Français](docs/tutorials/INSTALLATION_GATEWAY_FR.md) · [🇬🇧 English](docs/tutorials/INSTALLATION_GATEWAY_EN.md) |
+| <img src="docs/images/esp32-s3-board.jpg" width="135" alt="Carte ESP32-S3"> | **ESP32-S3 — Wi-Fi**<br>Passerelle indépendante équipée du firmware Voltronic. | [🇫🇷 Français](docs/tutorials/INSTALLATION_ESP32_FR.md) · [🇬🇧 English](docs/tutorials/INSTALLATION_ESP32_EN.md) |
 
-Puis ouvrir :
+Vous pouvez combiner ces trois modes sur des onduleurs différents. Si vous utilisez déjà une connexion Serial ou Gateway, vous n'avez pas besoin d'acheter un ESP32.
 
-**Smart Voltronic System**
+### 📥 Flasher Windows — ESP32-S3
 
-Vous trouverez le capteur :
+**[Télécharger SmartEnergyFlasher.exe — Voltronic 0.3.10 Dual OTA (bêta)](https://github.com/tapion69/smart-energy-android/releases/download/flasher-voltronic-v0.3.10/SmartEnergyFlasher.exe)** · [Notes de version](https://github.com/tapion69/smart-energy-android/releases/tag/flasher-voltronic-v0.3.10)
 
-**Install ID**
+Le firmware Voltronic est **déjà précompilé et intégré dans le flasher**. Aucun fichier `.bin` supplémentaire à télécharger, ni Arduino IDE, Python ou ESP-IDF à installer. Le tutoriel ESP32 détaille le matériel, le câblage, le flash initial et les mises à jour.
 
----
+L'application Android et la passerelle VPN ne sont pas nécessaires pour une utilisation locale avec Home Assistant.
 
-## Étape 2 — Acheter le Premium
+## 🏠 Installer dans Home Assistant
 
-Acheter le Premium via Ko-fi :
+[![Ajouter le dépôt dans Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjean-luc1203%2Fvoltronic-rs232-addon)
 
-https://ko-fi.com/tapion69
+Ajoutez le dépôt à la boutique des modules complémentaires, puis installez **Voltronic - Axpert rs232 wired management**. Un broker MQTT fonctionnel et ses identifiants sont nécessaires. Suivez le tutoriel correspondant à votre mode de connexion.
 
-Lors de l’achat, envoyez votre **Install ID**.
-
----
-
-## Étape 3 — Activer le Premium
-
-Ajouter votre clé dans la configuration de l’add-on :
-
-premium_key: VOTRE_CLE
-
-Redémarrer l’add-on.
-
-Le Premium s’active automatiquement.
+Architectures prises en charge : AMD64 et AArch64.
 
 ---
 
-# 📊 Logique Free vs Premium
+## 🖥️ Dashboards Smart Energy
 
-Smart Voltronic utilise toujours en priorité les valeurs natives de l’onduleur.
+### 🏠 Dashboard HTML Premium — Smart Energy House
 
-Le Premium intervient uniquement si la donnée n’existe pas.
+Une vue complète de votre installation : production solaire, batteries, réseau et consommation de la maison.
 
----
+![Dashboard Smart Energy House](docs/images/dashboard%20house.png)
 
-## Énergies PV
+### ⚡ Dashboard HTML Premium — Global Flow
 
-PV journalier :
-✔ Free
+Visualisation en temps réel des flux d'énergie, de la répartition des puissances et des historiques.
 
-PV mensuel :
-✔ Free si l’onduleur fournit la valeur  
-⭐ Premium sinon
+![Dashboard Global Flow](docs/images/dashboard%20flux.png)
 
-PV annuel :
-✔ Free si l’onduleur fournit la valeur  
-⭐ Premium sinon
+Le paramètre `dashboard_output` permet de choisir Lovelace (`lovelace`), HTML (`html`), les deux (`both`) ou de désactiver la génération (`disabled`). Les dashboards HTML Premium sont adaptés aux PC, tablettes et smartphones, disponibles en français et en anglais, et s'intègrent aux modules Smart Energy compatibles.
 
----
+### 📸 Aperçus dans Home Assistant
 
-## Énergies Load
+| Informations de l'appareil | Paramètres de l'onduleur |
+| --- | --- |
+| ![Informations de l'appareil](docs/images/dashboard-overview.png) | ![Paramètres de l'onduleur](docs/images/inverter-settings.png) |
+| **Suivi des puissances** | **Production solaire** |
+| ![Suivi des puissances](docs/images/inverter-power.png) | ![Production solaire](docs/images/inverter-pv.png) |
 
-Load journalier :
-✔ Free
+## ✨ Fonctionnalités principales
 
-Load mensuel :
-✔ Free si l’onduleur fournit la valeur  
-⭐ Premium sinon
+| Surveillance | Contrôle et compatibilité |
+| --- | --- |
+| Puissances PV, batterie, réseau et consommation | Priorités de sortie et de charge |
+| Tensions, courants, SOC et températures | Type de batterie, tensions de charge et limites de courant |
+| Compteurs d'énergie, alarmes et états de fonctionnement | Apprentissage des commandes et vérification par relecture |
+| Découverte MQTT automatique | Modes moderne, legacy et priorité à deux choix |
+| Diagnostic des communications | Jusqu'à trois onduleurs configurés indépendamment |
 
-Load annuel :
-✔ Free si l’onduleur fournit la valeur  
-⭐ Premium sinon
+Les entités MQTT sont créées automatiquement dans Home Assistant : capteurs, nombres, sélecteurs, interrupteurs et capteurs binaires. Aucun YAML manuel n'est nécessaire pour créer ces entités.
 
----
+Les mesures, paramètres disponibles et fréquences de rafraîchissement dépendent du modèle, du firmware et du transport. Les écritures ESP32 sont désactivées par défaut. Une commande non prise en charge ou non confirmée ne doit pas être considérée comme appliquée.
 
-## Énergies batterie
+### 🧠 Apprentissage automatique des commandes
 
-Charge / décharge batterie journalière :
-✔ Free
+Smart Voltronic s'adapte aux commandes réellement prises en charge par votre onduleur et construit des profils de compatibilité.
 
-Charge batterie mensuelle :
-⭐ Premium uniquement
+- **Mode moderne (`modern`)** : recommandé pour les firmwares récents.
+- **Mode legacy (`legacy_usb_sub_sbu`)** : à utiliser uniquement lorsque le modèle ancien nécessite cette compatibilité.
+- **Priorité à deux choix** : à activer uniquement pour les modèles limités à deux modes de priorité de sortie.
 
-Charge batterie annuelle :
-⭐ Premium uniquement
+La compatibilité des écritures via ESP32 peut différer de celle des connexions Serial ou Gateway.
 
----
+### 🩺 Voltronic Doctor (Premium)
 
-## Énergies Grid
+Le dashboard de diagnostic de communication permet de visualiser l'activité des transports, les timeouts, les statistiques de commandes et de réponses, l'arrêt nocturne et l'état des files d'attente. Activez `dashboard_diag_communication` dans la configuration de l'add-on pour en bénéficier.
 
-Les valeurs Grid sont disponibles uniquement si l’onduleur fournit les données réseau.
+## ⭐ Gratuit ou Premium ?
 
-Grid journalier :
-✔ Free si supporté
+**Smart Voltronic reste entièrement fonctionnel sans Premium.** Les valeurs natives de l'onduleur sont toujours utilisées en priorité. Premium apporte des calculs complémentaires lorsque les données nécessaires sont disponibles.
 
-Grid mensuel :
-✔ Free si supporté  
-⭐ Premium fallback sinon
+| Fonctionnalité | Gratuit | Premium |
+| --- | --- | --- |
+| Énergie PV et consommation journalières | ✅ | ✅ |
+| Énergie PV et consommation mensuelles / annuelles | Valeurs natives si disponibles | Calcul de remplacement si absent et possible |
+| Charge / décharge batterie journalière | ✅ | ✅ |
+| Énergie batterie mensuelle / annuelle | — | ✅ |
+| Énergie réseau journalière | Si fournie par l'onduleur | Si fournie par l'onduleur |
+| Énergie réseau mensuelle / annuelle | Valeurs natives si disponibles | Calcul de remplacement si données suffisantes |
+| Indicateurs de santé batterie et onduleur | — | ✅ |
+| Répartition journalière solaire / batterie / réseau (%) | — | ✅ |
+| Dashboards avancés et diagnostics Premium | — | ✅ |
 
-Grid annuel :
-✔ Free si supporté  
-⭐ Premium fallback sinon
+L'énergie réseau ne peut pas être estimée de manière fiable si les données nécessaires ne sont pas fournies. Les indicateurs de santé sont uniquement informatifs.
 
-Si l’onduleur ne fournit pas les données réseau, Smart Voltronic ne peut pas calculer de valeurs fiables.
+### 🔑 Activer Premium
 
----
+1. Dans Home Assistant, ouvrez **Paramètres → Appareils et services → MQTT → Smart Voltronic System**.
+2. Relevez le capteur **Install ID**.
+3. Achetez Premium sur [Ko-fi](https://ko-fi.com/tapion69) en communiquant votre Install ID.
+4. Renseignez la clé reçue dans la configuration de l'add-on :
 
-## ❤️ Indicateurs de santé
+   ```yaml
+   premium_key: VOTRE_CLE_PREMIUM
+   ```
 
-Le Premium ajoute :
+5. Redémarrez l'add-on.
 
-* Score santé batterie
-* Score santé onduleur
+### 🎨 Cartes Lovelace personnalisées (facultatives)
 
-⚠️ Ces valeurs sont fournies **à titre indicatif uniquement**.
+Pour profiter du dashboard Lovelace visuel complet, installez manuellement les cartes `mini-graph-card`, `apexcharts-card` et `card-mod` via HACS, puis activez :
 
----
+```yaml
+dashboard_custom_cards_installed: true
+```
 
-## 📊 Répartition énergétique journalière
+Si ces cartes ne sont pas installées, laissez `dashboard_custom_cards_installed: false` pour utiliser le dashboard de secours avec les cartes natives Home Assistant. L'installation manuelle évite les problèmes de ressources et de cache liés aux installations automatiques. Les dashboards HTML n'ont pas besoin de ces cartes Lovelace.
 
-Le Premium ajoute des capteurs indiquant comment votre consommation a été alimentée :
+## 🔧 Compatibilité
 
-* % solaire
-* % batterie
-* % réseau
+Familles utilisant le protocole Voltronic / Axpert : VM, MKS, MAX, MAX II, MAX IV et clones compatibles. La prise en charge dépend du modèle et du firmware ; une famille compatible ne garantit pas la disponibilité de toutes les commandes et mesures.
 
----
+[Documentation des paramètres](PARAMETERS.md) · [Historique des versions](CHANGELOG.md)
 
-## 🎨 Dashboard Premium
+## ❤️ Participer au projet
 
-Le Premium active automatiquement un dashboard avancé comprenant :
+Les tests, retours de compatibilité, améliorations de documentation et contributions sont les bienvenus. Les évolutions envisagées comprennent la prise en charge d'autres marques d'onduleurs, des outils autonomes, des diagnostics avancés et des extensions Premium.
 
-* Graphiques de répartition énergétique
-* Énergies journalières / mensuelles / annuelles
-* Historique des puissances
-* Indicateurs de santé
-* Diagnostics avancés
+Si Smart Voltronic vous aide, ajoutez une étoile au dépôt, partagez vos retours ou soutenez son développement sur [Ko-fi](https://ko-fi.com/tapion69).
 
-Le dashboard est créé automatiquement lorsque le Premium est actif.
-
----
-
-## 🧠 Apprentissage automatique des commandes
-
-Smart Voltronic intègre un moteur intelligent capable d’identifier automatiquement les commandes réellement supportées par votre onduleur.
-
-Cela permet :
-
-* Une meilleure compatibilité entre variantes firmware Voltronic
-* D’éviter les commandes non supportées
-* Une adaptation automatique des réglages disponibles
-* La création d’un profil de compatibilité onduleur
-* Des modifications de paramètres plus sûres
-
-Aucune action utilisateur nécessaire.
-
----
-
-## 🧩 Modes de compatibilité configurables
-
-Les différents modèles et firmwares Voltronic peuvent se comporter différemment.
-
-Smart Voltronic propose des modes de compatibilité pour adapter son comportement interne à votre onduleur.
-
-Ces modes sont configurables dans les paramètres de l’add-on.
-
----
-
-### Mode Modern
-
-Recommandé pour les modèles récents et les firmwares récents.
-
-Fonctionnalités :
-
-* Utilise le système d’apprentissage automatique
-* Comportement adapté aux firmwares récents
-* Compatibilité améliorée avec les modèles récents
-* Protection contre les commandes invalides
-
----
-
-### Mode Legacy
-
-Recommandé pour les anciens modèles ou les anciens firmwares.
-
-Fonctionnalités :
-
-* Utilise également le système d’apprentissage automatique
-* Comportement adapté aux anciennes logiques onduleur
-* Meilleure compatibilité avec les appareils legacy
-* Protection contre les commandes invalides
-
----
-
-### Mode priorité source 2 choix
-
-Certains onduleurs supportent seulement 2 modes de priorité au lieu de 3.
-
-Ce mode permet :
-
-* D’adapter les options disponibles dans Home Assistant
-* D’éviter les réglages non supportés
-* De garder une interface cohérente avec le comportement réel de l’onduleur
-
-À activer uniquement si votre onduleur le nécessite.
-
----
-
-# ⭐ Pourquoi Smart Voltronic est différent
-
-Smart Voltronic ne fait pas qu’envoyer des commandes.
-
-Il s’adapte à votre onduleur.
-
-Avantages :
-
-* Meilleure compatibilité
-* Moins d’erreurs de configuration
-* Moins de réglages manuels
-* Support de nombreuses variantes firmware
-* Installation plus fiable
-
-Objectif :
-
-**Rendre l’intégration la plus plug & play possible.**
-
----
-
-# 📸 Captures d’écran
-
-## Informations onduleur
-
-![Device](https://raw.githubusercontent.com/tapion69/smart-voltronic/main/smart-voltronic/docs/images/dashboard-overview.png)
-
----
-
-## Paramètres
-
-![Settings](https://raw.githubusercontent.com/tapion69/smart-voltronic/main/smart-voltronic/docs/images/inverter-settings.png)
-
----
-
-## Monitoring puissance
-
-![Power](https://raw.githubusercontent.com/tapion69/smart-voltronic/main/smart-voltronic/docs/images/inverter-power.png)
-
----
-
-## Production solaire
-
-![PV](https://raw.githubusercontent.com/tapion69/smart-voltronic/main/smart-voltronic/docs/images/inverter-pv.png)
-
----
-
-# 🔌 Méthodes de connexion
-
-Deux types de connexion sont supportés.
-
-## Connexion série
-
-Connexion RS232 directe.
-
-Onduleur RJ45  
-↓  
-Câble RJ45 → DB9  
-↓  
-Adaptateur USB RS232  
-↓  
-Home Assistant  
-
-Chipsets recommandés :
-
-* FTDI
-* Prolific PL2303
-
----
-
-## Connexion gateway réseau
-
-Permet une communication distante via le réseau.
-
-Modules supportés :
-
-* Elfin EE10A
-* Elfin EW10A
-
-Connexion :
-
-Onduleur  
-↓  
-RS232  
-↓  
-Gateway  
-↓  
-Réseau  
-↓  
-Home Assistant  
-
-Configuration gateway :
-
-Serial :
-
-2400 baud  
-8 bits  
-1 stop  
-Pas de parité  
-
-Network :
-
-TCP Server  
-Port 8899  
-
----
-
-# ⚙️ Configuration
-
-Exemple :
-
-inv1_link: serial  
-inv1_serial_port: /dev/serial/by-id/...  
-
-inv2_link: gateway  
-inv2_gateway_host: 192.168.1.40  
-inv2_gateway_port: 8899  
-
-premium_key: VOTRE_CLE  
-
-Topics MQTT :
-
-voltronic/1/  
-voltronic/2/  
-voltronic/3/  
-
----
-
-# ✨ Fonctionnalités
-
-## Monitoring complet
-
-Capteurs automatiques :
-
-* Production PV
-* Puissance batterie
-* Consommation réseau
-* Puissance Load
-* Tensions
-* Courants
-* SOC batterie
-* Température
-* Warnings
-* Status
-
-Fréquence :
-
-≈ 4 secondes
-
----
-
-## Contrôle onduleur
-
-Paramètres configurables :
-
-* Priorité sortie
-* Priorité charge
-* Type batterie
-* Voltages charge
-* Limites courant
-* Paramètres réseau
-
-Chaque modification est :
-
-* Vérifiée
-* Confirmée
-* Synchronisée
-
----
-
-# 🏠 Intégration Home Assistant
-
-Création automatique via MQTT discovery :
-
-* Sensors
-* Numbers
-* Select
-* Switch
-* Binary sensors
-
-Aucun YAML manuel requis.
-
----
-
-# 🔧 Compatibilité
-
-Compatible avec la plupart des onduleurs Voltronic :
-
-* Axpert
-* VM
-* MKS
-* MAX
-* MAX II
-* MAX IV
-* Clones compatibles
-
----
-
-# 🛠 Support
-
-Ouvrir une issue GitHub pour :
-
-* Bugs
-* Compatibilité
-* Suggestions
-
----
-
-# ❤️ Contribuer
-
-Projet open-source.
-
-Contributions bienvenues :
-
-* Tests
-* Retours
-* Documentation
-* Améliorations
-
----
-
-# 🚀 Roadmap
-
-Améliorations prévues :
-
-* Support nouvelles marques
-* Améliorations compatibilité
-* Version Windows standalone
-* Diagnostics avancés
-* Interface graphique
-* Évolution Premium
-
----
-
-# ⭐ Si ce projet vous aide
-
-Vous pouvez :
-
-* Mettre une étoile ⭐
-* Partager votre retour
-* Soutenir le développement
-
----
-
-# 🔋 Contrôle complet des onduleurs Voltronic intégré dans Home Assistant
+**🔋 Contrôle intelligent des onduleurs directement dans Home Assistant.**

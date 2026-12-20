@@ -1,265 +1,217 @@
 configuration:
-
   inv1_link:
-    name: Inverter 1 connection type
-    description: >
-      Select how inverter 1 is connected to Home Assistant.
-      Choose "serial" for a direct USB/RS232 connection or "gateway"
-      if you are using a TCP/IP network gateway such as an Elfin EW11
-      or compatible device.
+    name: "Inverter 1 connection type"
+    description: "Select 'serial' for a direct USB/RS232 connection, 'gateway' for a TCP/IP network gateway (Elfin, USR, etc.), 'esp32' for a Voltronic ESP32-S3 or 'disabled' if this inverter is not used."
 
   inv1_serial_port:
-    name: Inverter 1 serial port
-    description: >
-      Serial port path used to communicate with inverter 1.
-      Example: /dev/serial/by-id/usb-XXXX.
-      Used only when connection type is set to "serial".
+    name: "Inverter 1 serial port"
+    description: "Home Assistant serial device path for inverter 1. Example: /dev/serial/by-id/usb-FTDI... Used only in 'serial' mode."
 
   inv1_gateway_host:
-    name: Inverter 1 gateway IP address
-    description: >
-      IP address of the TCP/IP gateway connected to inverter 1.
-      Example: 192.168.1.100.
-      Used only when connection type is set to "gateway".
+    name: "Inverter 1 gateway IP"
+    description: "IP address of the TCP/IP gateway connected to inverter 1. Used only in 'gateway' mode."
 
   inv1_gateway_port:
-    name: Inverter 1 gateway TCP port
-    description: >
-      TCP port used by the network gateway.
-      Most Elfin gateways use port 8899 by default.
+    name: "Inverter 1 gateway port"
+    description: "TCP port used by the gateway. Usually 8899. Used only in 'gateway' mode."
+
+  inv1_esp_host:
+    name: "Inverter 1 ESP32 IP address or hostname"
+    description: "Local IP address or hostname of the ESP32-S3 connected to inverter 1. A DHCP reservation is recommended when using an IP address. Used only in 'esp32' mode."
+
+  inv1_esp_port:
+    name: "Inverter 1 ESP32 port"
+    description: "HTTP port used by the Voltronic ESP32-S3 firmware. Default: 18081. Used only in 'esp32' mode."
+
+  inv1_esp_code:
+    name: "Inverter 1 ESP32 access code"
+    description: "Private code of 8 to 32 characters selected when flashing the ESP32. Enter exactly the same code. Used only in 'esp32' mode."
+
+  inv1_esp_write_enabled:
+    name: "Enable inverter 1 ESP32 writes"
+    description: "Allows supported settings to be changed via Home Assistant. Disabled by default: read-only. Check communication before enabling this option. Used only in 'esp32' mode."
 
   inv1_display_mode:
-    name: Inverter 1 display mode
-    description: >
-      Select the operating mode that matches your inverter model.
-      "modern" is recommended for most recent models.
-      "legacy" is intended for older compatible models.
+    name: "Inverter 1 display mode"
+    description: "Use 'modern' for recent firmware. Select 'legacy_usb_sub_sbu' only for older models requiring this compatibility."
 
   inv1_output_priority_2choices:
-    name: Simplified output priority mode
-    description: >
-      Enable this option if your inverter supports only two
-      output priority modes instead of the standard three choices.
+    name: "2-choice output priority mode (inverter 1)"
+    description: "Enable only if your inverter supports only 2 output priority options. Check compatibility in ESP32 mode."
 
   inv2_link:
-    name: Inverter 2 connection type
-    description: >
-      Select how inverter 2 is connected to Home Assistant.
+    name: "Inverter 2 connection type"
+    description: "Select 'serial' for a direct USB/RS232 connection, 'gateway' for a TCP/IP network gateway (Elfin, USR, etc.), 'esp32' for a Voltronic ESP32-S3 or 'disabled' if this inverter is not used."
 
   inv2_serial_port:
-    name: Inverter 2 serial port
-    description: >
-      Serial port path used to communicate with inverter 2.
+    name: "Inverter 2 serial port"
+    description: "Home Assistant serial device path for inverter 2. Example: /dev/serial/by-id/usb-FTDI... Used only in 'serial' mode."
 
   inv2_gateway_host:
-    name: Inverter 2 gateway IP address
-    description: >
-      IP address of the TCP/IP gateway connected to inverter 2.
+    name: "Inverter 2 gateway IP"
+    description: "IP address of the TCP/IP gateway connected to inverter 2. Used only in 'gateway' mode."
 
   inv2_gateway_port:
-    name: Inverter 2 gateway TCP port
-    description: >
-      TCP port used by the network gateway connected to inverter 2.
+    name: "Inverter 2 gateway port"
+    description: "TCP port used by the gateway. Usually 8899. Used only in 'gateway' mode."
+
+  inv2_esp_host:
+    name: "Inverter 2 ESP32 IP address or hostname"
+    description: "Local IP address or hostname of the ESP32-S3 connected to inverter 2. A DHCP reservation is recommended when using an IP address. Used only in 'esp32' mode."
+
+  inv2_esp_port:
+    name: "Inverter 2 ESP32 port"
+    description: "HTTP port used by the Voltronic ESP32-S3 firmware. Default: 18081. Used only in 'esp32' mode."
+
+  inv2_esp_code:
+    name: "Inverter 2 ESP32 access code"
+    description: "Private code of 8 to 32 characters selected when flashing the ESP32. Enter exactly the same code. Used only in 'esp32' mode."
+
+  inv2_esp_write_enabled:
+    name: "Enable inverter 2 ESP32 writes"
+    description: "Allows supported settings to be changed via Home Assistant. Disabled by default: read-only. Check communication before enabling this option. Used only in 'esp32' mode."
 
   inv2_display_mode:
-    name: Inverter 2 display mode
-    description: >
-      Select the operating mode that matches your inverter model.
+    name: "Inverter 2 display mode"
+    description: "Use 'modern' for recent firmware. Select 'legacy_usb_sub_sbu' only for older models requiring this compatibility."
 
   inv2_output_priority_2choices:
-    name: Simplified output priority mode
-    description: >
-      Enable this option if your inverter supports only two
-      output priority choices.
+    name: "2-choice output priority mode (inverter 2)"
+    description: "Enable only if your inverter supports only 2 output priority options. Check compatibility in ESP32 mode."
 
   inv3_link:
-    name: Inverter 3 connection type
-    description: >
-      Select how inverter 3 is connected to Home Assistant.
+    name: "Inverter 3 connection type"
+    description: "Select 'serial' for a direct USB/RS232 connection, 'gateway' for a TCP/IP network gateway (Elfin, USR, etc.), 'esp32' for a Voltronic ESP32-S3 or 'disabled' if this inverter is not used."
 
   inv3_serial_port:
-    name: Inverter 3 serial port
-    description: >
-      Serial port path used to communicate with inverter 3.
+    name: "Inverter 3 serial port"
+    description: "Home Assistant serial device path for inverter 3. Example: /dev/serial/by-id/usb-FTDI... Used only in 'serial' mode."
 
   inv3_gateway_host:
-    name: Inverter 3 gateway IP address
-    description: >
-      IP address of the TCP/IP gateway connected to inverter 3.
+    name: "Inverter 3 gateway IP"
+    description: "IP address of the TCP/IP gateway connected to inverter 3. Used only in 'gateway' mode."
 
   inv3_gateway_port:
-    name: Inverter 3 gateway TCP port
-    description: >
-      TCP port used by the network gateway connected to inverter 3.
+    name: "Inverter 3 gateway port"
+    description: "TCP port used by the gateway. Usually 8899. Used only in 'gateway' mode."
+
+  inv3_esp_host:
+    name: "Inverter 3 ESP32 IP address or hostname"
+    description: "Local IP address or hostname of the ESP32-S3 connected to inverter 3. A DHCP reservation is recommended when using an IP address. Used only in 'esp32' mode."
+
+  inv3_esp_port:
+    name: "Inverter 3 ESP32 port"
+    description: "HTTP port used by the Voltronic ESP32-S3 firmware. Default: 18081. Used only in 'esp32' mode."
+
+  inv3_esp_code:
+    name: "Inverter 3 ESP32 access code"
+    description: "Private code of 8 to 32 characters selected when flashing the ESP32. Enter exactly the same code. Used only in 'esp32' mode."
+
+  inv3_esp_write_enabled:
+    name: "Enable inverter 3 ESP32 writes"
+    description: "Allows supported settings to be changed via Home Assistant. Disabled by default: read-only. Check communication before enabling this option. Used only in 'esp32' mode."
 
   inv3_display_mode:
-    name: Inverter 3 display mode
-    description: >
-      Select the operating mode that matches your inverter model.
+    name: "Inverter 3 display mode"
+    description: "Use 'modern' for recent firmware. Select 'legacy_usb_sub_sbu' only for older models requiring this compatibility."
 
   inv3_output_priority_2choices:
-    name: Simplified output priority mode
-    description: >
-      Enable this option if your inverter supports only two
-      output priority choices.
+    name: "2-choice output priority mode (inverter 3)"
+    description: "Enable only if your inverter supports only 2 output priority options. Check compatibility in ESP32 mode."
 
   battery_section:
-    name: Battery configuration
-    description: >
-      Parameters used for energy calculations,
-      statistics and advanced dashboard features.
+    name: "────────── BATTERY ──────────"
 
   battery_system_voltage:
-    name: Battery system voltage
-    description: >
-      Select the nominal voltage of your battery system.
-      Use 24V for 24-volt systems and 48V for 48-volt systems.
+    name: "Battery system voltage"
+    description: "Select the nominal battery bank voltage. Usually 24V or 48V."
 
   mqtt_section:
-    name: MQTT configuration
-    description: >
-      Connection settings for the MQTT broker used to publish
-      data to Home Assistant.
+    name: "────────── MQTT CONFIGURATION ──────────"
 
   mqtt_host:
-    name: MQTT broker address
-    description: >
-      Hostname or IP address of your MQTT broker.
-      When using the Mosquitto Home Assistant add-on,
-      "core-mosquitto" is usually the correct value.
+    name: "MQTT host"
+    description: "MQTT broker address. Usually 'core-mosquitto' when using the Home Assistant Mosquitto add-on."
 
   mqtt_port:
-    name: MQTT broker port
-    description: >
-      Port used to connect to the MQTT broker.
-      The default MQTT port is usually 1883.
+    name: "MQTT port"
+    description: "MQTT broker port. Usually 1883."
 
   mqtt_user:
-    name: MQTT username
-    description: >
-      Username used to authenticate with the MQTT broker.
+    name: "MQTT username"
+    description: "MQTT username. Required to start this add-on."
 
   mqtt_pass:
-    name: MQTT password
-    description: >
-      Password associated with the MQTT account.
+    name: "MQTT password"
+    description: "Password associated with the MQTT username. Required to start this add-on."
 
   premium_section:
-    name: Premium license
-    description: >
-      Settings related to Premium feature activation.
+    name: "────────── PREMIUM ──────────"
 
   premium_key:
-    name: Premium license key
-    description: >
-      Enter your Smart Voltronic Premium license key.
-
-      A valid license unlocks advanced features,
-      extended statistics, Premium dashboards,
-      and future Premium-only functionality.
+    name: "Premium key"
+    description: "Enter your Premium key to unlock advanced features and Premium HTML dashboards."
 
   inv1_battery_capacity_ah:
-    name: Inverter 1 battery capacity (Ah)
-    description: >
-      Total battery bank capacity connected to inverter 1,
-      expressed in amp-hours (Ah).
+    name: "Inverter 1 battery capacity (Ah)"
+    description: "Total battery bank capacity connected to inverter 1 in amp-hours."
 
   inv1_battery_total_capacity_kwh:
-    name: Inverter 1 battery capacity (kWh)
-    description: >
-      Total battery bank energy capacity connected to inverter 1.
-
-      This information is used by advanced calculations,
-      Premium statistics and dashboard displays.
+    name: "Inverter 1 total battery capacity (kWh)"
+    description: "Total usable battery energy capacity connected to inverter 1."
 
   inv2_battery_capacity_ah:
-    name: Inverter 2 battery capacity (Ah)
-    description: >
-      Total battery bank capacity connected to inverter 2.
+    name: "Inverter 2 battery capacity (Ah)"
+    description: "Total battery bank capacity connected to inverter 2 in amp-hours."
 
   inv2_battery_total_capacity_kwh:
-    name: Inverter 2 battery capacity (kWh)
-    description: >
-      Total battery bank energy capacity connected to inverter 2.
+    name: "Inverter 2 total battery capacity (kWh)"
+    description: "Total usable battery energy capacity connected to inverter 2."
 
   inv3_battery_capacity_ah:
-    name: Inverter 3 battery capacity (Ah)
-    description: >
-      Total battery bank capacity connected to inverter 3.
+    name: "Inverter 3 battery capacity (Ah)"
+    description: "Total battery bank capacity connected to inverter 3 in amp-hours."
 
   inv3_battery_total_capacity_kwh:
-    name: Inverter 3 battery capacity (kWh)
-    description: >
-      Total battery bank energy capacity connected to inverter 3.
+    name: "Inverter 3 total battery capacity (kWh)"
+    description: "Total usable battery energy capacity connected to inverter 3."
 
   dashboard_section:
-    name: Premium dashboard
-    description: >
-      Settings related to automatic dashboard generation.
-
-  dashboard_custom_cards_installed:
-    name: Custom Lovelace cards installed
-    description: >
-      Enable this option only if all required custom Lovelace cards
-      have already been installed.
-
-      This option is not required when using HTML dashboards.
+    name: "────────── DASHBOARD ──────────"
 
   dashboard_output:
-    name: Dashboard generation mode
-    description: >
-      Lovelace: Home Assistant dashboard only.
-      HTML: selected HTML dashboards below.
-      Both: Lovelace and selected HTML dashboards.
-      Disabled: no Lovelace or HTML generation.
-      Voltronic Doctor is controlled separately.
-      Disabling generation does not remove existing dashboards.
+    name: "Dashboard generation mode"
+    description: "Choose Lovelace, Premium HTML, both, or neither. The following switches select the HTML dashboards. Voltronic Doctor remains independent."
 
   dashboard_html_flow:
-    name: Generate HTML Global Flow dashboard
-    description: >
-      Generates Smart Energy Premium (energy flows and associated modules)
-      only in HTML or Both mode with an active Premium license.
-      Turn off to stop generating and updating this dashboard.
-
+    name: "Generate HTML Global Flow dashboard"
+    description: "Generate the Voltronic HTML dashboard when HTML or Both is selected."
   dashboard_html_house:
-    name: Generate HTML House dashboard
-    description: >
-      Generates Smart Energy Premium House independently of Global Flow,
-      only in HTML or Both mode with an active Premium license.
-      Turn off to stop generating and updating this dashboard.
+    name: "Generate HTML House dashboard"
+    description: "Generate the House HTML dashboard when HTML or Both is selected."
+  dashboard_custom_cards_installed:
+    name: "Custom dashboard cards installed"
+    description: "Enable only if mini-graph-card, apexcharts-card and card-mod are already installed through HACS."
 
   dashboard_diag_communication:
-    name: Generate Voltronic Doctor
-    description: >
-      Premium communication diagnostics dashboard, independent of
-      the Lovelace or HTML mode.
+    name: "Communication diagnostics dashboard"
+    description: "Enable the automatic generation of the Premium Voltronic Doctor dashboard for inverter communication diagnostics. The dashboard displays communication health, night sleep status, night freeze state, timeouts, transport activity, queue status and detailed command/response statistics."
 
   dashboard_language:
-    name: Dashboard language
-    description: >
-      English (en) or French (fr).
+    name: "Dashboard language"
+    description: "Language used when automatically generating dashboards and dashboard cards."
 
   send_bip:
-    name: Enable inverter buzzer
-    description: >
-      When enabled, the inverter will emit an audible beep
-      when certain settings are modified from Home Assistant.
+    name: "Enable inverter buzzer"
+    description: "Sends commands with audible confirmation directly on the inverter."
 
   timezone_section:
-    name: Timezone
-    description: >
-      Settings used for daily, monthly and yearly statistics.
+    name: "────────── TIMEZONE ──────────"
 
   timezone_mode:
-    name: Timezone selection
-    description: >
-      Select the timezone used to calculate
-      energy counters and historical statistics.
+    name: "Timezone"
+    description: "Select your timezone to ensure accurate daily, monthly and yearly statistics."
 
   timezone_custom:
-    name: Custom timezone
-    description: >
-      Used only when CUSTOM mode is selected.
-
-      Example: Europe/Paris, America/New_York or Asia/Tokyo.
+    name: "Custom timezone"
+    description: "Use this field only when CUSTOM is selected in the timezone option."
