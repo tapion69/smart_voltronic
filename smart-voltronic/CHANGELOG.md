@@ -1,5 +1,13 @@
 # Changelog – Smart Voltronic Add-on
 
+## 2.3.26 — Correctif ciblé du blocage QMOD (version de test)
+
+- Serial/Gateway, sur chacun des trois onduleurs : le QMOD périodique ne peut plus s'accumuler en file ou pendant une requête en cours. Les anciens doublons en file sont éliminés sans toucher aux transactions utilisateur.
+- QMOD reste prioritaire sur les lectures ordinaires, mais doit leur laisser la place après un envoi lorsqu'elles attendent. Les transactions HA, les commandes d'écriture et les alertes QPIWS restent prioritaires ; l'ordre d'arrivée des écritures est conservé.
+- Le timeout et la temporisation de vidange existants sont conservés ; la file continue à progresser et reprend normalement après une perte de communication. Aucun réglage supplémentaire.
+- Aucun changement des transports, de la normalisation, de MQTT, de l'apprentissage automatique, du reset apprentissage ou des options de dashboards. ESP32 reste sur son chemin dédié.
+- Tests simulés : réponses à 100 ms / 2,7 s, absence de réponse pendant 120 s puis reprise, trois onduleurs et transports mixtes ; 233 vérifications d'isolation existantes et nouveau scénario de non-régression. Validation sur matériel réel encore nécessaire.
+
 ## 2.3.25 — Correctif ciblé / validation terrain
 
 - Retour au flow 2.3.22 comme base. Polling, parsers, transport TCP/serial/ESP32, normalisation, apprentissage automatique et calculs d'origine conservés.
