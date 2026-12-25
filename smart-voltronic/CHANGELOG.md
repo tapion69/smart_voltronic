@@ -1,3 +1,13 @@
+## [2.1.2] - 2026-12-25 (Tapion test)
+
+### Fixes
+
+- Execute verified command formats and POP/PCP profiles without re-entering candidate detection. NAKs and timeouts no longer switch a confirmed profile.
+- Isolate learned profiles by inverter slot instead of sharing them by serial number or firmware identity.
+- Validate new profiles with exclusive QPIRI evidence; avoid displaying a guessed priority when the mapping is unknown.
+- Reset learning independently for each inverter, including devices with identical serial numbers.
+- Preserve the existing polling, FIFO, transport routing, and dashboard configuration.
+
 ## [2.1.1] - 2026-12-20
 
 ### New Features and Improvements
